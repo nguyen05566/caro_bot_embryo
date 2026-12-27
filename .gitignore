@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Trạng thái & thông tin nhạy cảm (không đưa lên repo)
+*.log
+*.pid
+state.json
+cookie_header.txt
+ssh.environment.sh
+.gamevh_session.json
+.game8_session.json
+env_page.html
+
+# Tệp cục bộ / thí nghiệm (không thuộc phần bot chính)
+sysroot-x86_64/
+embryo-engine/sysroot-x86_64/
+embryo-engine/log/
+node_modules/
+package.json
+pnpm-lock.yaml
+app.js
+start.js
+node_*.js
+screen_monitor.py
+ws_test.py
+connect_proxy.py
+smoke_proxy.py
+hybrid_test.sh
+sg_remote_test.sh
+run_bot_sg.sh
+run_bot_2000xu_watchdog.sh
+
+# Không ghi chú (theo yêu cầu)
+README.md
