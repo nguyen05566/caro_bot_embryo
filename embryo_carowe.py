@@ -124,6 +124,10 @@ class EmbryoEngine:
         if self.remote_ssh:
             prefix = shlex.split(self.remote_ssh)
             return prefix + [self.remote_cmd]
+        # Máy x86_64 (vd GitHub Actions/Ubuntu): binary .x86_64 chạy native,
+        # không cần wrapper qemu của Android.
+        if os.uname().machine == 'x86_64' and (ENGINE_DIR / 'pbrain-embryo.x86_64').exists():
+            return [str(ENGINE_DIR / 'pbrain-embryo.x86_64')]
         local_sh = ENGINE_DIR / 'run_engine_local.sh'
         if local_sh.exists():
             return ['bash', str(local_sh)]
