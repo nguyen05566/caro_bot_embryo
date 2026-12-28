@@ -7,24 +7,43 @@ on:
         description: "betId cược (7=4000xu, 6=2000xu, 8=10000xu)"
         default: "7"
       games:
-        description: "Số ván tối đa (0 = chơi tới hết giờ job ~6h)"
+        description: "Số ván tối đa MỖI leg (0 = chơi tới hết ~6h/leg)"
         default: "0"
 
 jobs:
-  play:
+  leg1:
     runs-on: ubuntu-latest
-    timeout-minutes: 355   # GitHub giới hạn job tối đa 6h — dừng trước 1 chút
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Cài deps
         run: pip install -r requirements.txt
+      - name: Chạy bot (leg 1/2)
+        env:
+          CARO_HOST: vh9.me
+          CARO_BET_ID: ${{ github.event.inputs.bet_id || '7' }}
+          CARO_MAX_GAMES: ${{ github.event.inputs.games || '0' }}
+          CARO_NEW_TABLE_EVERY: "5"
+          CARO_ENGINE_TIMEOUT_TURN: "5000"
+        run: python3 caro_bot.py
 
-      - name: Chạy bot
+  leg2:
+    needs: leg1
+    # leg1 kết thúc do timeout 355' (job conclusion=cancelled) → vẫn phải chạy leg2
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài deps
+        run: pip install -r requirements.txt
+      - name: Chạy bot (leg 2/2)
         env:
           CARO_HOST: vh9.me
           CARO_BET_ID: ${{ github.event.inputs.bet_id || '7' }}
